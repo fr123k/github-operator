@@ -91,5 +91,3 @@ type GithubSecretList struct {
 	metav1.ListMeta `json:"metadata,omitempty"`
 	Items           []GithubSecret `json:"items"`
 }
-
-

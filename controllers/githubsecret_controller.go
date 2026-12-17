@@ -126,7 +126,7 @@ func (r *GithubSecretReconciler) Reconcile(ctx context.Context, req ctrl.Request
 				log.Error(err, "Failed to update GithubSecrets status")
 				return reconcile.Result{}, err
 			}
-			return reconcile.Result{Requeue: true, RequeueAfter: 5 * time.Minute}, err
+			return reconcile.Result{RequeueAfter: 5 * time.Minute}, err
 		}
 
 		secret, err := r.Github.AddDependaBotSecrets(r.Config.Owner, repository, secret.Name, *value)
